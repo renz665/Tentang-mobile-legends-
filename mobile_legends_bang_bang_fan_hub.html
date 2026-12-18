@@ -1,0 +1,661 @@
+<!DOCTYPE html>t
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MLBB Hub - Panduan & Daftar Hero Land of Dawn</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Rajdhani:wght@600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Rajdhani', 'sans-serif'],
+                    },
+                    colors: {
+                        mlbb: {
+                            dark: '#070B19',
+                            panel: '#0F172A',
+                            gold: '#F59E0B',
+                            cyan: '#06B6D4',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom Scrollbar & Subtle Glow Effects */
+        body {
+            background-color: #070B19;
+            color: #F8FAFC;
+        }
+        .neon-text-gold {
+            text-shadow: 0 0 18px rgba(245, 158, 11, 0.5);
+        }
+        .neon-text-cyan {
+            text-shadow: 0 0 18px rgba(6, 182, 212, 0.5);
+        }
+        .glass-card {
+            background: rgba(15, 23, 42, 0.78);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(56, 189, 248, 0.16);
+        }
+        .glass-card:hover {
+            border-color: rgba(245, 158, 11, 0.5);
+            box-shadow: 0 10px 30px -10px rgba(6, 182, 212, 0.25);
+        }
+        .hero-pattern {
+            background-image:
+                radial-gradient(circle at 20% 25%, rgba(6, 182, 212, 0.15) 0%, transparent 45%),
+                radial-gradient(circle at 80% 70%, rgba(245, 158, 11, 0.12) 0%, transparent 45%),
+                linear-gradient(to bottom, rgba(7, 11, 25, 0.7), rgba(7, 11, 25, 1));
+        }
+    </style>
+</head>
+<body class="font-sans antialiased selection:bg-cyan-500/30 selection:text-cyan-200">
+
+    <!-- 1. HEADER / NAVBAR -->
+    <header class="fixed top-0 left-0 right-0 z-40 bg-mlbb-dark/85 backdrop-blur-md border-b border-cyan-500/20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 md:h-20">
+                <!-- Logo MLBB -->
+                <a href="#beranda" class="flex items-center gap-3 group">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-400 to-amber-600 flex items-center justify-center shadow-lg shadow-amber-500/20 group-hover:scale-105 transition">
+                        <i class="fa-solid fa-shield-halved text-slate-950 text-xl"></i>
+                    </div>
+                    <div class="leading-tight">
+                        <span class="font-display font-bold text-2xl tracking-wider text-white">MLBB<span class="text-cyan-400">HUB</span></span>
+                        <span class="block text-[10px] tracking-[0.2em] text-amber-400 uppercase font-semibold">Land of Dawn</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation -->
+                <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-300">
+                    <a href="#beranda" class="hover:text-cyan-400 transition">Beranda</a>
+                    <a href="#hero" class="hover:text-cyan-400 transition">Hero</a>
+                    <a href="#role" class="hover:text-cyan-400 transition">Role</a>
+                    <a href="#tips" class="hover:text-cyan-400 transition">Tips & Build</a>
+                </nav>
+
+                <!-- CTA Button Desktop -->
+                <a href="#hero" class="hidden md:inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-white font-semibold text-sm shadow-lg shadow-cyan-500/20 transition">
+                    <i class="fa-solid fa-compass"></i> Jelajahi Hero
+                </a>
+
+                <!-- Mobile Menu Button -->
+                <button id="mobileMenuBtn" aria-label="Buka Menu" class="md:hidden p-2.5 rounded-xl bg-slate-800/80 text-cyan-400 border border-slate-700 hover:bg-slate-800">
+                    <i class="fa-solid fa-bars text-lg"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Navigation Dropdown -->
+        <div id="mobileMenu" class="hidden md:hidden bg-slate-950/95 border-b border-cyan-500/20 px-4 pt-2 pb-5 space-y-2">
+            <a href="#beranda" class="mobile-link block px-4 py-3 rounded-xl text-slate-200 hover:bg-slate-800/70 hover:text-cyan-400 font-medium">Beranda</a>
+            <a href="#hero" class="mobile-link block px-4 py-3 rounded-xl text-slate-200 hover:bg-slate-800/70 hover:text-cyan-400 font-medium">Hero</a>
+            <a href="#role" class="mobile-link block px-4 py-3 rounded-xl text-slate-200 hover:bg-slate-800/70 hover:text-cyan-400 font-medium">Role</a>
+            <a href="#tips" class="mobile-link block px-4 py-3 rounded-xl text-slate-200 hover:bg-slate-800/70 hover:text-cyan-400 font-medium">Tips & Build</a>
+        </div>
+    </header>
+
+    <!-- 2. HERO BANNER (BERANDA) -->
+    <section id="beranda" class="relative min-h-[88vh] flex items-center pt-24 pb-16 hero-pattern overflow-hidden">
+        <!-- Decorative Background Elements -->
+        <div class="absolute top-1/4 -left-24 w-72 h-72 bg-cyan-500/10 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute bottom-1/4 -right-24 w-80 h-80 bg-amber-500/10 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full">
+            <div class="max-w-3xl mx-auto text-center">
+                <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-400 text-xs sm:text-sm font-semibold mb-6">
+                    <i class="fa-solid fa-crown"></i> Panduan Interaktif Mobile Legends: Bang Bang
+                </div>
+                <h1 class="font-display font-bold text-4xl sm:text-6xl lg:text-7xl leading-tight tracking-wide text-white mb-6">
+                    Kuasai Medan Perang di <span class="text-transparent bg-clip-text bg-gradient-to-r from-amber-300 via-amber-400 to-cyan-400 neon-text-gold">Land of Dawn</span>
+                </h1>
+                <p class="text-slate-300 text-base sm:text-lg leading-relaxed mb-10 max-w-2xl mx-auto">
+                    Temukan daftar hero populer lengkap dengan skill utama, rekomendasi emblem, panduan pembagian 5 role tim, serta tips meta dasar untuk mendominasi pertandingan bersama timmu.
+                </p>
+                <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                    <a href="#hero" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-2xl bg-gradient-to-r from-amber-400 to-amber-500 hover:from-amber-300 hover:to-amber-400 text-slate-950 font-bold text-base shadow-lg shadow-amber-500/25 transition transform hover:-translate-y-0.5">
+                        <i class="fa-solid fa-bolt"></i> Jelajahi Hero
+                    </a>
+                    <a href="#role" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-2xl bg-slate-800/80 hover:bg-slate-800 border border-cyan-500/30 text-cyan-300 font-semibold text-base transition">
+                        <i class="fa-solid fa-book-open"></i> Pelajari Role
+                    </a>
+                </div>
+
+                <!-- Quick Stats -->
+                <div class="grid grid-cols-3 gap-4 mt-14 pt-8 border-t border-slate-800/80 max-w-xl mx-auto">
+                    <div>
+                        <p class="font-display font-bold text-2xl sm:text-3xl text-cyan-400 neon-text-cyan">12+</p>
+                        <p class="text-xs sm:text-sm text-slate-400">Hero Populer</p>
+                    </div>
+                    <div>
+                        <p class="font-display font-bold text-2xl sm:text-3xl text-amber-400 neon-text-gold">5 Role</p>
+                        <p class="text-xs sm:text-sm text-slate-400">Posisi Tim</p>
+                    </div>
+                    <div>
+                        <p class="font-display font-bold text-2xl sm:text-3xl text-white">5v5</p>
+                        <p class="text-xs sm:text-sm text-slate-400">Panduan Meta</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. DAFTAR HERO (HERO GALLERY) -->
+    <section id="hero" class="py-20 bg-slate-950/60 border-t border-slate-800/60">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-10">
+                <span class="text-cyan-400 font-semibold text-sm uppercase tracking-widest">Ensiklopedia</span>
+                <h2 class="font-display font-bold text-3xl sm:text-4xl text-white mt-2">Daftar Hero Populer</h2>
+                <p class="text-slate-400 mt-2 text-sm sm:text-base">
+                    Filter berdasarkan role atau cari nama hero favoritmu. Klik kartu hero untuk melihat detail skill dan rekomendasi emblem.
+                </p>
+            </div>
+
+            <!-- Search Bar & Filter Role -->
+            <div class="flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-4 mb-10">
+                <!-- Filter Buttons -->
+                <div id="roleFilters" class="flex flex-wrap gap-2 justify-center lg:justify-start">
+                    <button data-role="Semua" class="filter-btn active px-4 py-2 rounded-xl text-sm font-semibold transition bg-cyan-500 text-slate-950 shadow-lg shadow-cyan-500/20">Semua</button>
+                    <button data-role="Tank" class="filter-btn px-4 py-2 rounded-xl text-sm font-semibold transition bg-slate-800/80 text-slate-300 border border-slate-700 hover:border-cyan-400">Tank</button>
+                    <button data-role="Fighter" class="filter-btn px-4 py-2 rounded-xl text-sm font-semibold transition bg-slate-800/80 text-slate-300 border border-slate-700 hover:border-cyan-400">Fighter</button>
+                    <button data-role="Assassin" class="filter-btn px-4 py-2 rounded-xl text-sm font-semibold transition bg-slate-800/80 text-slate-300 border border-slate-700 hover:border-cyan-400">Assassin</button>
+                    <button data-role="Mage" class="filter-btn px-4 py-2 rounded-xl text-sm font-semibold transition bg-slate-800/80 text-slate-300 border border-slate-700 hover:border-cyan-400">Mage</button>
+                    <button data-role="Marksman" class="filter-btn px-4 py-2 rounded-xl text-sm font-semibold transition bg-slate-800/80 text-slate-300 border border-slate-700 hover:border-cyan-400">Marksman</button>
+                    <button data-role="Support" class="filter-btn px-4 py-2 rounded-xl text-sm font-semibold transition bg-slate-800/80 text-slate-300 border border-slate-700 hover:border-cyan-400">Support</button>
+                </div>
+
+                <!-- Search Input -->
+                <div class="relative w-full lg:w-72">
+                    <i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-slate-400"></i>
+                    <input
+                        id="searchHero"
+                        type="text"
+                        placeholder="Cari nama hero..."
+                        class="w-full pl-11 pr-4 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-white placeholder-slate-400 focus:outline-none focus:border-cyan-400 focus:ring-2 focus:ring-cyan-500/20 text-sm transition"
+                    >
+                </div>
+            </div>
+
+            <!-- Hero Grid -->
+            <div id="heroGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
+                <!-- Diisi oleh JavaScript -->
+            </div>
+
+            <!-- Empty State -->
+            <div id="emptyState" class="hidden text-center py-16">
+                <i class="fa-solid fa-ghost text-4xl text-slate-600 mb-3"></i>
+                <p class="text-slate-400 font-medium">Hero tidak ditemukan. Coba kata kunci atau filter role lainnya.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. PANDUAN ROLE -->
+    <section id="role" class="py-20 bg-mlbb-dark border-t border-slate-800/60">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <span class="text-amber-400 font-semibold text-sm uppercase tracking-widest">Strategi Tim</span>
+                <h2 class="font-display font-bold text-3xl sm:text-4xl text-white mt-2">Panduan 5 Role Utama</h2>
+                <p class="text-slate-400 mt-2 text-sm sm:text-base">
+                    Kemenangan ditentukan oleh kerja sama yang baik. Pahami tugas utama masing-masing posisi dalam formasi 5v5.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Roamer -->
+                <div class="glass-card rounded-2xl p-6 transition">
+                    <div class="w-12 h-12 rounded-xl bg-amber-500/15 border border-amber-500/30 flex items-center justify-center text-amber-400 mb-4">
+                        <i class="fa-solid fa-shield text-xl"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-2xl text-white mb-2">Roamer</h3>
+                    <p class="text-slate-300 text-sm leading-relaxed">
+                        Bertugas membuka peta (*open map*), melindungi rekan satu tim yang rentan, serta menginisiasi *teamfight* dengan efek *Crowd Control* atau *heal*.
+                    </p>
+                </div>
+
+                <!-- Jungler -->
+                <div class="glass-card rounded-2xl p-6 transition">
+                    <div class="w-12 h-12 rounded-xl bg-cyan-500/15 border border-cyan-500/30 flex items-center justify-center text-cyan-400 mb-4">
+                        <i class="fa-solid fa-khanda text-xl"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-2xl text-white mb-2">Jungler</h3>
+                    <p class="text-slate-300 text-sm leading-relaxed">
+                        Memanfaatkan *Retribution* untuk membersihkan monster hutan, mengamankan objektif penting seperti Turtle dan Lord, serta melakukan *ganking* ke jalur lawan.
+                    </p>
+                </div>
+
+                <!-- Mid Laner -->
+                <div class="glass-card rounded-2xl p-6 transition">
+                    <div class="w-12 h-12 rounded-xl bg-purple-500/15 border border-purple-500/30 flex items-center justify-center text-purple-400 mb-4">
+                        <i class="fa-solid fa-wand-magic-sparkles text-xl"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-2xl text-white mb-2">Mid Laner</h3>
+                    <p class="text-slate-300 text-sm leading-relaxed">
+                        Umumnya diisi oleh hero Mage untuk membersihkan *minion* di jalur tengah dengan cepat, lalu berotasi membantu *Gold Lane* atau *EXP Lane*.
+                    </p>
+                </div>
+
+                <!-- Gold Laner -->
+                <div class="glass-card rounded-2xl p-6 transition">
+                    <div class="w-12 h-12 rounded-xl bg-yellow-500/15 border border-yellow-500/30 flex items-center justify-center text-yellow-400 mb-4">
+                        <i class="fa-solid fa-crosshairs text-xl"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-2xl text-white mb-2">Gold Laner</h3>
+                    <p class="text-slate-300 text-sm leading-relaxed">
+                        Fokus mengumpulkan *gold* secepat mungkin untuk membeli *item* inti. Biasanya ditempati oleh Marksman yang menjadi sumber *damage* utama di *late game*.
+                    </p>
+                </div>
+
+                <!-- EXP Laner -->
+                <div class="glass-card rounded-2xl p-6 transition md:col-span-2 lg:col-span-2">
+                    <div class="flex flex-col sm:flex-row sm:items-start gap-4">
+                        <div class="w-12 h-12 rounded-xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-emerald-400 shrink-0">
+                            <i class="fa-solid fa-fire text-xl"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-display font-bold text-2xl text-white mb-2">EXP Laner</h3>
+                            <p class="text-slate-300 text-sm leading-relaxed">
+                                Mengisi jalur dengan tambahan *EXP* lebih besar agar cepat mencapai level 4 sebelum kontes Turtle pertama. Biasanya diisi Fighter atau Tank berdurabilitas tinggi yang bertugas menekan lini belakang lawan dan menjaga *split push*.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. TIPS BERMAIN & META DASAR -->
+    <section id="tips" class="py-20 bg-slate-950/60 border-t border-slate-800/60">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <span class="text-cyan-400 font-semibold text-sm uppercase tracking-widest">Tips & Meta Dasar</span>
+                <h2 class="font-display font-bold text-3xl sm:text-4xl text-white mt-2">Tingkatkan Win Rate Kamu</h2>
+                <p class="text-slate-400 mt-2 text-sm sm:text-base">
+                    Kebiasaan sederhana yang sering membedakan pemain pemula dengan pemain berpengalaman di Land of Dawn.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="glass-card rounded-2xl p-6">
+                    <div class="flex items-center gap-3 mb-4">
+                        <span class="w-9 h-9 rounded-lg bg-cyan-500/20 text-cyan-300 font-display font-bold text-xl flex items-center justify-center">01</span>
+                        <h3 class="font-display font-bold text-xl text-white">Jaga Map Awareness</h3>
+                    </div>
+                    <p class="text-slate-300 text-sm leading-relaxed">
+                        Biasakan melirik *minimap* setiap beberapa detik. Jika hero lawan tiba-tiba menghilang dari jalurnya, segera mundur ke dekat *turret* untuk menghindari sergapan (*gank*).
+                    </p>
+                </div>
+
+                <div class="glass-card rounded-2xl p-6">
+                    <div class="flex items-center gap-3 mb-4">
+                        <span class="w-9 h-9 rounded-lg bg-amber-500/20 text-amber-300 font-display font-bold text-xl flex items-center justify-center">02</span>
+                        <h3 class="font-display font-bold text-xl text-white">Utamakan Objektif</h3>
+                    </div>
+                    <p class="text-slate-300 text-sm leading-relaxed">
+                        Jumlah *kill* memang menyenangkan, tetapi menghancurkan *turret*, mengamankan *Turtle*, dan mengalahkan *Lord* adalah kunci utama untuk meruntuhkan *Base* lawan.
+                    </p>
+                </div>
+
+                <div class="glass-card rounded-2xl p-6">
+                    <div class="flex items-center gap-3 mb-4">
+                        <span class="w-9 h-9 rounded-lg bg-emerald-500/20 text-emerald-300 font-display font-bold text-xl flex items-center justify-center">03</span>
+                        <h3 class="font-display font-bold text-xl text-white">Komposisi Tim Seimbang</h3>
+                    </div>
+                    <p class="text-slate-300 text-sm leading-relaxed">
+                        Pastikan tim memiliki kombinasi *physical* dan *magic damage* yang seimbang serta minimal satu *frontliner* (Tank/Fighter) untuk menyerap serangan saat *teamfight*.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. FOOTER -->
+    <footer class="bg-mlbb-dark border-t border-slate-800 py-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <p class="font-display font-bold text-xl text-white tracking-wider mb-2">MLBB<span class="text-cyan-400">HUB</span></p>
+            <p class="text-slate-400 text-xs sm:text-sm max-w-2xl mx-auto leading-relaxed">
+                <strong>Fan-Made Disclaimer:</strong> Website ini adalah proyek buatan penggemar untuk tujuan edukasi dan hiburan. Mobile Legends: Bang Bang serta seluruh nama hero, logo, dan elemen terkait adalah merek dagang milik Moonton.
+            </p>
+            <p class="text-slate-500 text-xs mt-4">&copy; 2026 MLBB Hub. Dibuat dengan semangat dari Land of Dawn.</p>
+        </div>
+    </footer>
+
+    <!-- MODAL DETAIL HERO -->
+    <div id="heroModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm">
+        <div class="relative w-full max-w-lg rounded-2xl bg-slate-900 border border-cyan-500/30 shadow-2xl overflow-hidden animate-[fadeIn_0.2s_ease-out]">
+            <!-- Header Modal -->
+            <div id="modalHeader" class="p-6 bg-gradient-to-r from-slate-800 to-slate-900 border-b border-slate-800 flex items-start justify-between gap-4">
+                <div>
+                    <span id="modalRoleBadge" class="inline-block px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider mb-2"></span>
+                    <h3 id="modalHeroName" class="font-display font-bold text-3xl text-white"></h3>
+                    <p id="modalDifficulty" class="text-xs text-amber-400 font-medium mt-1"></p>
+                </div>
+                <button id="closeModalBtn" aria-label="Tutup" class="w-9 h-9 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 flex items-center justify-center transition">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+
+            <!-- Body Modal -->
+            <div class="p-6 space-y-5 max-h-[70vh] overflow-y-auto">
+                <div>
+                    <h4 class="text-xs font-bold uppercase tracking-wider text-cyan-400 mb-1.5">Deskripsi Singkat</h4>
+                    <p id="modalDesc" class="text-slate-300 text-sm leading-relaxed"></p>
+                </div>
+
+                <div>
+                    <h4 class="text-xs font-bold uppercase tracking-wider text-amber-400 mb-2">Skill Utama</h4>
+                    <ul id="modalSkills" class="space-y-2 text-sm text-slate-200"></ul>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 border-t border-slate-800">
+                    <div class="p-3 rounded-xl bg-slate-800/70 border border-slate-700/60">
+                        <span class="block text-[11px] uppercase tracking-wider text-slate-400 mb-0.5">Rekomendasi Emblem</span>
+                        <span id="modalEmblem" class="text-sm font-semibold text-cyan-300"></span>
+                    </div>
+                    <div class="p-3 rounded-xl bg-slate-800/70 border border-slate-700/60">
+                        <span class="block text-[11px] uppercase tracking-wider text-slate-400 mb-0.5">Rekomendasi Battle Spell</span>
+                        <span id="modalSpell" class="text-sm font-semibold text-amber-300"></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- JAVASCRIPT -->
+    <script>
+        // Data 12 Hero Populer MLBB
+        const heroesData = [
+            {
+                name: "Tigreal",
+                role: "Tank",
+                difficulty: "Mudah",
+                icon: "fa-shield-halved",
+                color: "from-amber-500/20 to-blue-900/40",
+                badgeClass: "bg-amber-500/20 text-amber-300 border border-amber-500/30",
+                desc: "Inisiator klasik dengan daya tahan tinggi dan kemampuan Crowd Control area yang mampu membalikkan keadaan dalam teamfight.",
+                skills: ["Attack Wave (Slow area)", "Sacred Hammer (Dash & Knock-up)", "Implosion (Tarik & Stun musuh di sekitar)"],
+                emblem: "Custom Tank Emblem",
+                spell: "Flicker"
+            },
+            {
+                name: "Atlas",
+                role: "Tank",
+                difficulty: "Sedang",
+                icon: "fa-anchor",
+                color: "from-cyan-500/20 to-blue-900/40",
+                badgeClass: "bg-amber-500/20 text-amber-300 border border-amber-500/30",
+                desc: "Penguasa laut dalam yang memiliki mobilitas cepat dan ultimate mematikan untuk membanting banyak musuh sekaligus.",
+                skills: ["Annihilate (Area damage)", "Perfect Match (Terbang cepat & Stun)", "Fatal Links (Ikat & banting target)"],
+                emblem: "Custom Tank Emblem",
+                spell: "Flicker / Conceal"
+            },
+            {
+                name: "Yu Zhong",
+                role: "Fighter",
+                difficulty: "Sedang",
+                icon: "fa-dragon",
+                color: "from-emerald-500/20 to-slate-900/60",
+                badgeClass: "bg-emerald-500/20 text-emerald-300 border border-emerald-500/30",
+                desc: "Black Dragon yang tangguh di EXP Lane dengan efek spell vamp tinggi dan kemampuan menerjang lini belakang lawan.",
+                skills: ["Dragon Tail (Slash area)", "Furious Dive (Lompat & Knock-up)", "Black Dragon Form (Berubah jadi naga)"],
+                emblem: "Custom Fighter Emblem",
+                spell: "Petrify / Vengeance"
+            },
+            {
+                name: "Alucard",
+                role: "Fighter",
+                difficulty: "Mudah",
+                icon: "fa-sword",
+                color: "from-rose-500/20 to-slate-900/60",
+                badgeClass: "bg-emerald-500/20 text-emerald-300 border border-emerald-500/30",
+                desc: "Pemburu iblis yang sangat agresif dengan gaya bertarung jarak dekat dan lifesteal deras saat mengejar lawan.",
+                skills: ["Groundsplitter (Lompat & Slow)", "Whirling Smash (Putaran pedang)", "Fission Wave (Buff lifesteal & gelombang energi)"],
+                emblem: "Custom Assassin / Fighter Emblem",
+                spell: "Retribution / Vengeance"
+            },
+            {
+                name: "Ling",
+                role: "Assassin",
+                difficulty: "Tinggi",
+                icon: "fa-feather-pointed",
+                color: "from-cyan-500/25 to-indigo-900/50",
+                badgeClass: "bg-cyan-500/20 text-cyan-300 border border-cyan-500/30",
+                desc: "Assassin lincah yang dapat melompat dari dinding ke dinding untuk melakukan split push dan menargetkan Marksman lawan.",
+                skills: ["Finch Poise (Lompat ke atas dinding)", "Defiant Sword (Tusukan critical)", "Tempest of Blades (Kebal & 4 pedang area)"],
+                emblem: "Custom Assassin Emblem",
+                spell: "Retribution"
+            },
+            {
+                name: "Fanny",
+                role: "Assassin",
+                difficulty: "Sangat Tinggi",
+                icon: "fa-wind",
+                color: "from-sky-500/25 to-slate-900/60",
+                badgeClass: "bg-cyan-500/20 text-cyan-300 border border-cyan-500/30",
+                desc: "Hero dengan mobilitas tertinggi di Land of Dawn menggunakan kabel baja untuk terbang dan menghasilkan burst damage besar.",
+                skills: ["Tornado Strike (Putaran pedang)", "Steel Cable (Tarik tubuh ke dinding)", "Cut Throat (Eksekusi target)"],
+                emblem: "Custom Assassin Emblem",
+                spell: "Retribution"
+            },
+            {
+                name: "Gusion",
+                role: "Assassin",
+                difficulty: "Tinggi",
+                icon: "fa-bolt",
+                color: "from-indigo-500/25 to-slate-900/60",
+                badgeClass: "bg-cyan-500/20 text-cyan-300 border border-cyan-500/30",
+                desc: "Holy Blade dengan kombinasi lemparan belati secepat kilat untuk mengeliminasi target dalam sekejap.",
+                skills: ["Sword Spike (Tandai & dash ke musuh)", "Shadowblade Slaughter (5 belati burst)", "Incandescence (Reset cooldown skill)"],
+                emblem: "Custom Assassin / Mage Emblem",
+                spell: "Retribution / Execute"
+            },
+            {
+                name: "Kagura",
+                role: "Mage",
+                difficulty: "Tinggi",
+                icon: "fa-umbrella",
+                color: "from-purple-500/25 to-indigo-950/60",
+                badgeClass: "bg-purple-500/20 text-purple-300 border border-purple-500/30",
+                desc: "Master Onmyoji yang sangat fleksibel, mampu melarikan diri dari CC sekaligus memberikan burst magic damage area.",
+                skills: ["Seimei Umbrella Open (Lempar payung)", "Rasho Umbrella Flee (Dash & purify)", "Yin Yang Overturn (Ledakan / Tarik area)"],
+                emblem: "Custom Mage Emblem",
+                spell: "Execute / Flameshot"
+            },
+            {
+                name: "Vexana",
+                role: "Mage",
+                difficulty: "Mudah",
+                icon: "fa-skull",
+                color: "from-teal-500/20 to-purple-950/50",
+                badgeClass: "bg-purple-500/20 text-purple-300 border border-purple-500/30",
+                desc: "Penguasa undead yang sangat efektif mengendalikan teamfight dengan efek Terrify dan memanggil Eternal Guard.",
+                skills: ["Deathly Grasp (Efek Terrify)", "Cursed Blast (Ledakan magic area)", "Eternal Guard (Panggil ksatria raksasa)"],
+                emblem: "Custom Mage Emblem",
+                spell: "Flicker / Flameshot"
+            },
+            {
+                name: "Layla",
+                role: "Marksman",
+                difficulty: "Mudah",
+                icon: "fa-crosshairs",
+                color: "from-yellow-500/20 to-blue-900/40",
+                badgeClass: "bg-yellow-500/20 text-yellow-300 border border-yellow-500/30",
+                desc: "Marksman legendaris dengan jangkauan tembakan terjauh di late game yang mampu menghancurkan formasi musuh dari jarak aman.",
+                skills: ["Malefic Bomb (Tembakan lurus & tambah range)", "Void Projectile (Slow & stun)", "Destruction Rush (Laser jarak jauh)"],
+                emblem: "Custom Marksman Emblem",
+                spell: "Flicker"
+            },
+            {
+                name: "Miya",
+                role: "Marksman",
+                difficulty: "Mudah",
+                icon: "fa-bullseye",
+                color: "from-blue-500/25 to-cyan-900/40",
+                badgeClass: "bg-yellow-500/20 text-yellow-300 border border-yellow-500/30",
+                desc: "Pemanah bulan dengan kecepatan serangan luar biasa dan kemampuan menghilang untuk menyergap atau melepaskan diri dari CC.",
+                skills: ["Moon Arrow (Panah bercabang)", "Arrow of Eclipse (Immobilize area)", "Hidden Moonlight (Purify & menghilang)"],
+                emblem: "Custom Marksman Emblem",
+                spell: "Inspire / Flicker"
+            },
+            {
+                name: "Angela",
+                role: "Support",
+                difficulty: "Mudah",
+                icon: "fa-heart-pulse",
+                color: "from-pink-500/20 to-purple-900/40",
+                badgeClass: "bg-pink-500/20 text-pink-300 border border-pink-500/30",
+                desc: "Support ikonik yang dapat merasuki rekan satu tim di mana pun di peta untuk memberikan shield tebal dan bantuan heal.",
+                skills: ["Love Waves (Heal tim & damage musuh)", "Puppet-on-a-String (Ikat & immobilize)", "Heartguard (Teleport & shield ke teman)"],
+                emblem: "Custom Support Emblem",
+                spell: "Flameshot / Sprint"
+            }
+        ];
+
+        // Elemen DOM
+        const heroGrid = document.getElementById('heroGrid');
+        const emptyState = document.getElementById('emptyState');
+        const searchInput = document.getElementById('searchHero');
+        const filterBtns = document.querySelectorAll('.filter-btn');
+
+        // Modal Elements
+        const heroModal = document.getElementById('heroModal');
+        const closeModalBtn = document.getElementById('closeModalBtn');
+        const modalHeroName = document.getElementById('modalHeroName');
+        const modalRoleBadge = document.getElementById('modalRoleBadge');
+        const modalDifficulty = document.getElementById('modalDifficulty');
+        const modalDesc = document.getElementById('modalDesc');
+        const modalSkills = document.getElementById('modalSkills');
+        const modalEmblem = document.getElementById('modalEmblem');
+        const modalSpell = document.getElementById('modalSpell');
+
+        // Mobile Menu
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+        document.querySelectorAll('.mobile-link').forEach(link => {
+            link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+        });
+
+        // State Filter
+        let currentRole = 'Semua';
+        let currentSearch = '';
+
+        // Render Kartu Hero
+        function renderHeroes() {
+            const filtered = heroesData.filter(hero => {
+                const matchRole = currentRole === 'Semua' || hero.role === currentRole;
+                const matchSearch = hero.name.toLowerCase().includes(currentSearch.toLowerCase());
+                return matchRole && matchSearch;
+            });
+
+            heroGrid.innerHTML = '';
+
+            if (filtered.length === 0) {
+                emptyState.classList.remove('hidden');
+                return;
+            }
+            emptyState.classList.add('hidden');
+
+            filtered.forEach(hero => {
+                const card = document.createElement('button');
+                card.type = 'button';
+                card.className = 'glass-card rounded-2xl p-5 text-left transition transform hover:-translate-y-1 flex flex-col justify-between h-full group cursor-pointer focus:outline-none focus:ring-2 focus:ring-cyan-400';
+                card.innerHTML = `
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-4">
+                            <div class="w-12 h-12 rounded-xl bg-gradient-to-br ${hero.color} border border-white/10 flex items-center justify-center text-white text-xl group-hover:scale-110 transition">
+                                <i class="fa-solid ${hero.icon}"></i>
+                            </div>
+                            <span class="px-2.5 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider ${hero.badgeClass}">
+                                ${hero.role}
+                            </span>
+                        </div>
+                        <h3 class="font-display font-bold text-2xl text-white group-hover:text-cyan-300 transition">${hero.name}</h3>
+                        <p class="text-xs text-slate-400 mt-1 flex items-center gap-1.5">
+                            <i class="fa-solid fa-signal text-amber-400"></i> Kesulitan: <span class="text-slate-200 font-medium">${hero.difficulty}</span>
+                        </p>
+                    </div>
+                    <div class="mt-4 pt-3 border-t border-slate-800 flex items-center justify-between text-xs font-semibold text-cyan-400">
+                        <span>Lihat Detail</span>
+                        <i class="fa-solid fa-arrow-right group-hover:translate-x-1 transition"></i>
+                    </div>
+                `;
+                card.addEventListener('click', () => openModal(hero));
+                heroGrid.appendChild(card);
+            });
+        }
+
+        // Event Filter Role
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                currentRole = btn.dataset.role;
+                filterBtns.forEach(b => {
+                    b.classList.remove('active', 'bg-cyan-500', 'text-slate-950', 'shadow-lg', 'shadow-cyan-500/20');
+                    b.classList.add('bg-slate-800/80', 'text-slate-300', 'border', 'border-slate-700');
+                });
+                btn.classList.add('active', 'bg-cyan-500', 'text-slate-950', 'shadow-lg', 'shadow-cyan-500/20');
+                btn.classList.remove('bg-slate-800/80', 'text-slate-300', 'border', 'border-slate-700');
+                renderHeroes();
+            });
+        });
+
+        // Event Search
+        searchInput.addEventListener('input', (e) => {
+            currentSearch = e.target.value.trim();
+            renderHeroes();
+        });
+
+        // Fungsi Modal
+        function openModal(hero) {
+            modalHeroName.textContent = hero.name;
+            modalRoleBadge.textContent = hero.role;
+            modalRoleBadge.className = `inline-block px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider mb-2 ${hero.badgeClass}`;
+            modalDifficulty.textContent = `Tingkat Kesulitan: ${hero.difficulty}`;
+            modalDesc.textContent = hero.desc;
+            modalEmblem.textContent = hero.emblem;
+            modalSpell.textContent = hero.spell;
+
+            modalSkills.innerHTML = hero.skills.map(skill => `
+                <li class="flex items-start gap-2.5 p-2.5 rounded-xl bg-slate-800/50 border border-slate-700/40">
+                    <i class="fa-solid fa-star text-amber-400 mt-0.5 text-xs"></i>
+                    <span>${skill}</span>
+                </li>
+            `).join('');
+
+            heroModal.classList.remove('hidden');
+            heroModal.classList.add('flex');
+            document.body.classList.add('overflow-hidden');
+        }
+
+        function closeModal() {
+            heroModal.classList.add('hidden');
+            heroModal.classList.remove('flex');
+            document.body.classList.remove('overflow-hidden');
+        }
+
+        closeModalBtn.addEventListener('click', closeModal);
+        heroModal.addEventListener('click', (e) => {
+            if (e.target === heroModal) closeModal();
+        });
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && !heroModal.classList.contains('hidden')) closeModal();
+        });
+
+        // Render Awal
+        renderHeroes();
+    </script>
+</body>
+</html>
